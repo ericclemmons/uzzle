@@ -2,6 +2,8 @@
 
 A 3D block-matching race for two to four phones. One person starts a game, everyone else scans the QR code, and the first to turn their blocks into the picture on the card wins it.
 
+**[Play it at uzzle.ericclemmons.workers.dev](https://uzzle.ericclemmons.workers.dev)**
+
 <p>
   <img src="docs/home.png" width="240" alt="Home screen with four painted 3D blocks">
   <img src="docs/race.png" width="240" alt="Mid-race: the card to match, both players' progress, and the blocks">
