@@ -26,6 +26,8 @@ npm run dev      # serves on port 8787, including to phones on your Wi-Fi
 npm run deploy   # publishes to your own Cloudflare account
 ```
 
+These use [`cf`, the Cloudflare CLI](https://developers.cloudflare.com/cf/), with Vite. The Worker is configured in `cloudflare.config.ts`. Run `npx cf auth login` before your first deploy.
+
 To use a phone locally, open the game at your computer's network address rather than `localhost`, so that the QR code points somewhere the other phone can reach.
 
 `npm test` checks the rules, then plays full matches on two simulated phones with real touch events. It needs Chrome and a running `npm run dev`.

@@ -1,15 +1,15 @@
-import { DurableObject } from 'cloudflare:workers';
+import { DurableObject, exports } from 'cloudflare:workers';
 import { LEVELS, MAX_PLAYERS, WINS, makePuzzle, progress, validBoard } from './shared.js';
 
 const COUNTDOWN = 3600;
 const DAY = 86400000;
 
 export default {
-  async fetch(req, env) {
+  async fetch(req) {
     const m = new URL(req.url).pathname.match(/^\/api\/room\/([A-Z]{4})$/);
     if (!m) return new Response('Not found', { status: 404 });
     if (req.headers.get('Upgrade') !== 'websocket') return new Response('Expected a WebSocket', { status: 426 });
-    return env.ROOM.get(env.ROOM.idFromName(m[1])).fetch(req);
+    return exports.Room.get(exports.Room.idFromName(m[1])).fetch(req);
   },
 };
 
